@@ -305,20 +305,7 @@ function buildModel({ period, d, format, pictures, uploads, uploadsDir, assetsDi
 }
 
 function generateCharts(model, tmpDir) {
-  const cfgPath = path.join(tmpDir, "chart_cfg.json");
-  const fig1 = path.join(tmpDir, "figure1.png");
-  const fig2 = path.join(tmpDir, "figure2.png");
-  fs.writeFileSync(cfgPath, JSON.stringify({
-    awarded: model.headline.awarded,
-    completed: model.headline.completed,
-    zones: model.zoneRows.map(z => [z.zone, z.approved / 1e9])
-  }));
-  const py = process.env.PYTHON || "python";
-  const script = path.join(model.rootDir, "scripts", "generate_report_charts.py");
-  const r = spawnSync(py, [script, cfgPath, fig1, fig2], { encoding: "utf-8" });
-  if (r.status !== 0) throw new Error(r.stderr || r.stdout || "Chart generation failed");
-  try { fs.unlinkSync(cfgPath); } catch {}
-  return { figure1: fig1, figure2: fig2 };
+  return require("./charts").generateCharts(model, tmpDir);
 }
 
 module.exports = { THEME, FONT, fmtN, fmtNum2, fmtMoney, pct, safe, spaced, sum, loadManifest, assetPath, buildPictureSection, buildModel, generateCharts };

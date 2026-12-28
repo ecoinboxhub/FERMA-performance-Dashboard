@@ -10,6 +10,7 @@ const PDFDocument = require("pdfkit");
 const templateReport = require("./template-report");
 const { renderTemplatePdf, computeToc } = require("./template-report-pdf");
 const { buildTemplateDocx } = require("./template-report-docx");
+const { buildXlsx } = require("./xlsx-report");
 
 const app = express();
 app.use(cors());
@@ -731,53 +732,20 @@ function addTableSheet(wb, name, headers, rows, opts={}) {
 
 function pctNum(a,b){ return b ? (a/b) : 0; }
 
-function buildXlsxWithPython(d, period, format, pictures) {
-  const tmp = path.join(os.tmpdir(), `ferma_xlsx_${Date.now()}_${Math.random().toString(16).slice(2)}.json`);
-  const out = path.join(os.tmpdir(), `ferma_${format}_${Date.now()}_${Math.random().toString(16).slice(2)}.xlsx`);
-  const assetsDir = path.join(ROOT, 'data', 'template-assets');
-  const manifest = templateReport.loadManifest(assetsDir);
-  const ps = templateReport.buildPictureSection(manifest, assetsDir, period, getUploadsForReport(period), UPLOADS_DIR, pictures, format);
-  const plates = ps ? ps.zones.flatMap(z => z.plates.map(p => ({
-    zone: z.title, state: p.state, tag: p.tag, title: p.title,
-    beforePath: p.beforePath, afterPath: p.afterPath, source: p.source
-  }))) : [];
-  const payload = {
-    data: d,
-    period: { label: period.label, key: period.key||'custom' },
-    note: period.note || '',
-    pictures: !!pictures,
-    uploadsDir: UPLOADS_DIR,
-    images: getReportImages(d, period, 6).map(i=>({ title:i.title, caption:i.caption, reportingYear:i.reportingYear, filePath:i.diskPath, fileName:i.fileName })),
-    plates,
-    fieldEvidence: ps ? ps.fieldEvidence : []
-  };
-  fs.writeFileSync(tmp, JSON.stringify(payload));
-  const script = path.join(ROOT, 'scripts', 'export_report_xlsx.py');
-  const py = process.env.PYTHON || 'python';
-  const res = spawnSync(py, [script, tmp, out, format], { encoding: 'utf-8' });
-  try { fs.unlinkSync(tmp); } catch {}
-  if (res.error) throw res.error;
-  if (res.status !== 0) throw new Error(res.stderr || res.stdout || 'Python XLSX export failed');
-  return out;
-}
-
 app.get("/api/export/xlsx", async (req, res) => {
+  let ctx = null;
   try {
-    const period = getPeriod(req);
-    const stream = getStream(req);
-    const format = getFormat(req);
-    const pictures = getPictures(req);
-    const d = applyStreamFilter(filterByPeriod(loadData(), period), stream);
-    const name = `FERMA_Achievements_Report_${period.key||"custom"}_${pictures ? "with" : "without"}_pictures.xlsx`;
-    const outPath = buildXlsxWithPython(d, period, format, pictures);
+    ctx = buildTemplateContext(req);
+    const buffer = await buildXlsx(ctx.model, ctx.charts);
+    const name = `FERMA_Achievements_Report_${ctx.period.key || "custom"}_${ctx.pictures ? "with" : "without"}_pictures.xlsx`;
     res.setHeader("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
     res.setHeader("Content-Disposition", `attachment; filename="${name}"`);
-    const buf = fs.readFileSync(outPath);
-    res.send(buf);
-    try { fs.unlinkSync(outPath); } catch {}
+    res.send(Buffer.from(buffer));
   } catch (e) {
     console.error(e);
-    res.status(500).json({ error: "Failed to build XLSX report", detail: String(e.message||e) });
+    res.status(500).json({ error: "Failed to build XLSX report", detail: String(e.message || e) });
+  } finally {
+    if (ctx) cleanupTmp(ctx.tmpDir);
   }
 });
 
