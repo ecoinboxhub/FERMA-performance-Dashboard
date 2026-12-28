@@ -1,0 +1,854 @@
+{
+  "title": "FERMA Achievements Report October 2023 to October 2026 (Corrected)",
+  "period": {
+    "startYear": 2023,
+    "endYear": 2026,
+    "label": "13 October 2023 to October 2026"
+  },
+  "zones": [
+    {
+      "number": "01",
+      "title": "NORTH CENTRAL I",
+      "states": "FCT · NIGER · KOGI",
+      "dividerPage": 12
+    },
+    {
+      "number": "02",
+      "title": "NORTH WEST I",
+      "states": "KADUNA · KANO · KATSINA",
+      "dividerPage": 15
+    },
+    {
+      "number": "03",
+      "title": "NORTH WEST II",
+      "states": "SOKOTO · KEBBI · ZAMFARA",
+      "dividerPage": 18
+    },
+    {
+      "number": "04",
+      "title": "SOUTH WEST I",
+      "states": "OYO · OSUN · EKITI · KWARA",
+      "dividerPage": 27
+    },
+    {
+      "number": "05",
+      "title": "SOUTH WEST II",
+      "states": "LAGOS · OGUN",
+      "dividerPage": 31
+    },
+    {
+      "number": "06",
+      "title": "NORTH CENTRAL II",
+      "states": "BENUE · PLATEAU · NASARAWA · TARABA",
+      "dividerPage": 34
+    },
+    {
+      "number": "07",
+      "title": "NORTH EAST I",
+      "states": "YOBE · BORNO · JIGAWA",
+      "dividerPage": 38
+    },
+    {
+      "number": "08",
+      "title": "NORTH EAST II",
+      "states": "BAUCHI · GOMBE · ADAMAWA",
+      "dividerPage": 42
+    },
+    {
+      "number": "09",
+      "title": "SOUTH EAST I",
+      "states": "ENUGU · ANAMBRA · IMO",
+      "dividerPage": 45
+    },
+    {
+      "number": "10",
+      "title": "SOUTH EAST II",
+      "states": "EBONYI · ABIA · CROSSRIVER",
+      "dividerPage": 48
+    },
+    {
+      "number": "11",
+      "title": "SOUTH-SOUTH I",
+      "states": "RIVERS · AKWAIBOM · BAYELSA",
+      "dividerPage": 51
+    },
+    {
+      "number": "12",
+      "title": "SOUTH-SOUTH II",
+      "states": "EDO · DELTA · ONDO",
+      "dividerPage": 54
+    }
+  ],
+  "zoneTitles": {
+    "zone01": [
+      "01",
+      "NORTH CENTRAL I",
+      "FCT · Niger · Kogi"
+    ],
+    "zone02": [
+      "02",
+      "NORTH WEST I",
+      "Kaduna · Kano · Katsina"
+    ],
+    "zone03": [
+      "03",
+      "NORTH WEST II",
+      "Sokoto · Kebbi · Zamfara"
+    ],
+    "zone04": [
+      "04",
+      "SOUTH WEST I",
+      "Oyo · Osun · Ekiti · Kwara"
+    ],
+    "zone05": [
+      "05",
+      "SOUTH WEST II",
+      "Lagos · Ogun"
+    ],
+    "zone06": [
+      "06",
+      "NORTH CENTRAL II",
+      "Benue · Plateau · Nasarawa · Taraba"
+    ],
+    "zone07": [
+      "07",
+      "NORTH EAST I",
+      "Yobe · Borno · Jigawa"
+    ],
+    "zone08": [
+      "08",
+      "NORTH EAST II",
+      "Bauchi · Gombe · Adamawa"
+    ],
+    "zone09": [
+      "09",
+      "SOUTH EAST I",
+      "Enugu · Anambra · Imo"
+    ],
+    "zone10": [
+      "10",
+      "SOUTH EAST II",
+      "Ebonyi · Abia · Cross River"
+    ],
+    "zone11": [
+      "11",
+      "SOUTH-SOUTH I",
+      "Rivers · Akwa Ibom · Bayelsa"
+    ],
+    "zone12": [
+      "12",
+      "SOUTH-SOUTH II",
+      "Edo · Delta · Ondo"
+    ],
+    "F1": [
+      "01",
+      "SAFEGUARD THE ROAD",
+      "OSGR · Community vegetation control and drain desilting"
+    ]
+  },
+  "logos": {
+    "logo": "ferma-logo.jpg",
+    "portrait": "md-portrait.jpg",
+    "osgrBanner": "osgr-banner.jpg"
+  },
+  "plates": [
+    {
+      "zone": "zone01",
+      "state": "NIGER STATE",
+      "tag": "CAPITAL PROJECT",
+      "title": "General Maintenance, Rehabilitation and Repairs of Kainji Dam–New Bussa–Wawa Road, Ch. 45+000 – Ch. 60+000, Niger State",
+      "before": "plates/zone01_00_before.jpg",
+      "after": "plates/zone01_00_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone01",
+      "state": "KOGI STATE",
+      "tag": "CAPITAL PROJECT",
+      "title": "General Maintenance of Ajaokuta–Itobe–Ayangba–Ankpa Road, Kogi State",
+      "before": "plates/zone01_01_before.jpg",
+      "after": "plates/zone01_01_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone01",
+      "state": "KOGI STATE",
+      "tag": "CAPITAL PROJECT",
+      "title": "Emergency Reinstatement of the Washout at Ch. 25+500, Ochadamu–Ejule–Otukpa Road, Kogi State",
+      "before": "plates/zone01_02_before.jpg",
+      "after": "plates/zone01_02_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone02",
+      "state": "KADUNA STATE",
+      "tag": "CAPITAL PROJECT",
+      "title": "Rehabilitation of Collapsed Double-Cell Pipe Culvert and Reinstatement of Embankment Washout at Ch. 1+550, Kaduna Western By-pass, Kaduna State",
+      "before": "plates/zone02_03_before.jpg",
+      "after": "plates/zone02_03_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone02",
+      "state": "KANO STATE",
+      "tag": "CAPITAL PROJECT",
+      "title": "Rehabilitation of Dumbulun–Tsanyawa Road, Km 0+000 – Km 4+500, Kano State",
+      "before": "plates/zone02_04_before.jpg",
+      "after": "plates/zone02_04_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone01",
+      "state": "KATSINA STATE",
+      "tag": "CAPITAL PROJECT",
+      "title": "General Maintenance Repairs of Malumfashi–Kafur–Dabai Road, Km 15+000 – Km 45+000, Katsina State",
+      "before": "plates/zone01_05_before.jpg",
+      "after": "plates/zone01_05_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone03",
+      "state": "SOKOTO STATE",
+      "tag": "CAPITAL PROJECT",
+      "title": "General Maintenance and Repairs of Gwiwa Low Cost–Mangoro Road, Sokoto State",
+      "before": "plates/zone03_06_before.jpg",
+      "after": "plates/zone03_06_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone01",
+      "state": "KEBBI STATE",
+      "tag": "CAPITAL PROJECT",
+      "title": "Emergency Patching of Dangerous Potholes between Km 0+000 and Km 26+236 along Kalgo– Bunza–Kamba–Peka–Niger Republic Border Road, Kebbi State",
+      "before": "plates/zone01_07_before.jpg",
+      "after": "plates/zone01_07_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone03",
+      "state": "KEBBI STATE",
+      "tag": "DIRECT LABOUR",
+      "title": "Emergency Special Repairs of the Bunza/Koko Junction Spur to Sokoto State Border, Jega–Koko– Yauri–Niger State Border Road, Kebbi State",
+      "before": "plates/zone03_08_before.jpg",
+      "after": "plates/zone03_08_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone03",
+      "state": "KEBBI STATE",
+      "tag": "DIRECT LABOUR",
+      "title": "Emergency Special Repairs between Arungu and Wali along Birnin Kebbi–Arungu–Sokoto State Border Road, Kebbi State",
+      "before": "plates/zone03_09_before.jpg",
+      "after": "plates/zone03_09_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone03",
+      "state": "KEBBI STATE",
+      "tag": "DIRECT LABOUR",
+      "title": "Emergency Repair of Collapsed Carriageway and Construction of a 3-Cell 2.5 m × 3.0 m Box Culvert between Km 15+000 and Km 16+150 along Tuga–Kaoje Road, Kebbi State",
+      "before": "plates/zone03_10_before.jpg",
+      "after": "plates/zone03_10_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone03",
+      "state": "KEBBI STATE",
+      "tag": "DIRECT LABOUR",
+      "title": "Emergency Repairs of the Submerged and Completely Cut-Off Stretch between Km 51+250 and Km 51+750 (Kamfani) along Birnin Kebbi–Arungu–Sokoto State Border Road, Kebbi State",
+      "before": "plates/zone03_11_before.jpg",
+      "after": "plates/zone03_11_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone03",
+      "state": "KEBBI STATE",
+      "tag": "DIRECT LABOUR",
+      "title": "Patching of Dangerous Potholes between Km 0+000 and Km 20+000 along Kalgo–Koko Junction Road, Kebbi State",
+      "before": "plates/zone03_12_before.jpg",
+      "after": "plates/zone03_12_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone01",
+      "state": "KEBBI STATE",
+      "tag": "DIRECT LABOUR",
+      "title": "Emergency Repairs of the Submerged Section at Km 35+400 (Tungar Marina) along Jega–Birnin Kebbi–Arungu Road, Kebbi State",
+      "before": "plates/zone01_13_before.jpg",
+      "after": "plates/zone01_13_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone03",
+      "state": "KEBBI STATE",
+      "tag": "DIRECT LABOUR",
+      "title": "Emergency Special Reinstatement of the Road Embankment Washout at Km RJ16+680 – RJ16+920 (Doka Bera) along Rijau–Ribah–Wasagu Road, Kebbi State",
+      "before": "plates/zone03_14_before.jpg",
+      "after": "plates/zone03_14_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone01",
+      "state": "ZAMFARA STATE",
+      "tag": "CAPITAL PROJECT",
+      "title": "Rehabilitation of Gusau By-pass Road, Zamfara State",
+      "before": "plates/zone01_15_before.jpg",
+      "after": "plates/zone01_15_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone04",
+      "state": "OYO STATE",
+      "tag": "CAPITAL PROJECT",
+      "title": "General Maintenance Repairs of Iseyin–Ipapo–Okaka–Alaga–Ago Are Road, Oyo State",
+      "before": "plates/zone04_16_before.jpg",
+      "after": "plates/zone04_16_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone01",
+      "state": "OSUN STATE",
+      "tag": "CAPITAL PROJECT",
+      "title": "Bridge Maintenance of Shasha II & III Bridge, Ch. 60+100 (RHS & LHS) along Ibadan–Ife Road, Osun State",
+      "before": "plates/zone01_17_before.jpg",
+      "after": "plates/zone01_17_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone04",
+      "state": "EKITI STATE",
+      "tag": "CAPITAL PROJECT",
+      "title": "General Maintenance/Repairs of Ifaki–Ikole–Omuo–Kogi State Border Road, Ch. 42+000 – Ch. 43+194, Ekiti State",
+      "before": "plates/zone04_18_before.jpg",
+      "after": "plates/zone04_18_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone04",
+      "state": "KWARA STATE",
+      "tag": "CAPITAL PROJECT",
+      "title": "General Maintenance Repairs of Ilorin–Ogbomosho Dual Carriageway, Kwara State",
+      "before": "plates/zone04_19_before.jpg",
+      "after": "plates/zone04_19_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone05",
+      "state": "LAGOS STATE",
+      "tag": "CAPITAL PROJECT",
+      "title": "General Maintenance and Repairs of Ijora Causeway, Lagos State",
+      "before": "plates/zone05_20_before.jpg",
+      "after": "plates/zone05_20_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone05",
+      "state": "LAGOS STATE",
+      "tag": "RURAL ROADS",
+      "title": "Rural Roads Intervention, Ikorodu, Lagos State",
+      "before": "plates/zone05_21_before.jpg",
+      "after": "plates/zone05_21_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone05",
+      "state": "OGUN STATE",
+      "tag": "CAPITAL PROJECT",
+      "title": "Major Maintenance Repairs along Shagamu Interchange–Papalanto Road, Ch. 0+055 – Ch. 0+784, Ogun State",
+      "before": "plates/zone05_22_before.jpg",
+      "after": "plates/zone05_22_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone06",
+      "state": "BENUE STATE",
+      "tag": "CAPITAL PROJECT",
+      "title": "Repairs of Makurdi–Wannune Road, Benue State",
+      "before": "plates/zone06_23_before.jpg",
+      "after": "plates/zone06_23_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone01",
+      "state": "PLATEAU STATE",
+      "tag": "CAPITAL PROJECT",
+      "title": "Revamping of Mista–Ali–Riba–Zagun Road, Plateau State",
+      "before": "plates/zone01_24_before.jpg",
+      "after": "plates/zone01_24_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone06",
+      "state": "NASARAWA STATE",
+      "tag": "CAPITAL PROJECT",
+      "title": "General Maintenance Repairs of Lafia–Shendam Road, Nasarawa State",
+      "before": "plates/zone06_25_before.jpg",
+      "after": "plates/zone06_25_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone06",
+      "state": "TARABA STATE",
+      "tag": "CAPITAL PROJECT",
+      "title": "Emergency Repairs of Failed Segmented Section between Km 87+000 and Km 87+500 along Jalingo–Mutum Biyu–Benue State Border Road (Route No. 90), Taraba State",
+      "before": "plates/zone06_26_before.jpg",
+      "after": "plates/zone06_26_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone07",
+      "state": "YOBE STATE",
+      "tag": "CAPITAL PROJECT",
+      "title": "Major Maintenance and Repairs of Potiskum–Kari–Bauchi State Border Road, Km 10+700 – Km 11+300, Yobe State",
+      "before": "plates/zone07_27_before.jpg",
+      "after": "plates/zone07_27_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone01",
+      "state": "BORNO STATE",
+      "tag": "CAPITAL PROJECT",
+      "title": "Repairs of Shani–Borgu Road, Borno State",
+      "before": "plates/zone01_28_before.jpg",
+      "after": "plates/zone01_28_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone07",
+      "state": "JIGAWA STATE",
+      "tag": "CAPITAL PROJECT",
+      "title": "General Maintenance of Gumel–Maigatari Niger Republic Border Road (Route 320), Jigawa State",
+      "before": "plates/zone07_29_before.jpg",
+      "after": "plates/zone07_29_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone08",
+      "state": "BAUCHI STATE",
+      "tag": "CAPITAL PROJECT",
+      "title": "General Maintenance of Gamawa–Udubo Road (R333/F13), Ch. 34+000 – Ch. 44+753, Bauchi State",
+      "before": "plates/zone08_30_before.jpg",
+      "after": "plates/zone08_30_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone08",
+      "state": "GOMBE STATE",
+      "tag": "CAPITAL PROJECT",
+      "title": "General Maintenance of Gombe–Potiskum Road, Ch. 48+848 – Ch. 49+310, Gombe State",
+      "before": "plates/zone08_31_before.jpg",
+      "after": "plates/zone08_31_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone01",
+      "state": "ADAMAWA STATE",
+      "tag": "CAPITAL PROJECT",
+      "title": "General Maintenance Repairs of Mayo Belwa–Zing–Taraba State Border Road, Adamawa State",
+      "before": "plates/zone01_32_before.jpg",
+      "after": "plates/zone01_32_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone09",
+      "state": "ENUGU STATE",
+      "tag": "CAPITAL PROJECT",
+      "title": "General Maintenance and Rehabilitation of Nsukka–Odolu–Kogi State Border Road, Enugu State",
+      "before": "plates/zone09_33_before.jpg",
+      "after": "plates/zone09_33_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone09",
+      "state": "ANAMBRA STATE",
+      "tag": "CAPITAL PROJECT",
+      "title": "Major Maintenance of Onitsha–Owerri Dual Carriageway, Anambra State",
+      "before": "plates/zone09_34_before.jpg",
+      "after": "plates/zone09_34_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone09",
+      "state": "IMO STATE",
+      "tag": "CAPITAL PROJECT",
+      "title": "General Maintenance and Construction of Drainage along Okwelle–Ojiama–Ideato Road Spur of Owerri–Okigwe Road, Imo State",
+      "before": "plates/zone09_35_before.jpg",
+      "after": "plates/zone09_35_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone10",
+      "state": "EBONYI STATE",
+      "tag": "CAPITAL PROJECT",
+      "title": "Emergency Maintenance of Abakaliki–Enugu State Border Road, Km 43+000 – Km 44+200, Ebonyi State",
+      "before": "plates/zone10_36_before.jpg",
+      "after": "plates/zone10_36_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone10",
+      "state": "ABIA STATE",
+      "tag": "CAPITAL PROJECT",
+      "title": "General Maintenance of Aba–Azumini Road (Route No. 409/F.104), Abia State",
+      "before": "plates/zone10_37_before.jpg",
+      "after": "plates/zone10_37_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone10",
+      "state": "CROSS RIVER STATE",
+      "tag": "CAPITAL PROJECT",
+      "title": "Special Repairs of Critical Failed Sections along Calabar–Oban–Ekang Road, Km 4+200 – Km 4+400, Cross River State",
+      "before": "plates/zone10_38_before.jpg",
+      "after": "plates/zone10_38_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone11",
+      "state": "RIVERS STATE",
+      "tag": "CAPITAL PROJECT",
+      "title": "General Maintenance and Reinstatement of Critical Failed Sections along Ahoada–Abua–Degema– Hulk Road, Rivers State",
+      "before": "plates/zone11_39_before.jpg",
+      "after": "plates/zone11_39_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone11",
+      "state": "AKWA IBOM STATE",
+      "tag": "CAPITAL PROJECT",
+      "title": "Maintenance of Eket–Ikot Abasi Road, Ch. 15+560 – Ch. 32+500, Akwa Ibom State",
+      "before": "plates/zone11_40_before.jpg",
+      "after": "plates/zone11_40_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone01",
+      "state": "BAYELSA STATE",
+      "tag": "CAPITAL PROJECT",
+      "title": "General Maintenance on Carriageway along Opolo–Elebele–Emayal Road, Km 11+400 – Km 13+300, Bayelsa State",
+      "before": "plates/zone01_41_before.jpg",
+      "after": "plates/zone01_41_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone12",
+      "state": "EDO STATE",
+      "tag": "DIRECT LABOUR",
+      "title": "Direct Labour Work for the Repairs of Failed Section at Ch. 13+050 (Aduhanhan Bridge) along Benin–Agbor–Asaba Dual Carriageway (Agbor Bound), Edo State",
+      "before": "plates/zone12_42_before.jpg",
+      "after": "plates/zone12_42_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone12",
+      "state": "DELTA STATE",
+      "tag": "CAPITAL PROJECT",
+      "title": "General Maintenance Repairs of Benin–Asaba–Onitsha Dual Carriageway (Route No. 25), Delta State",
+      "before": "plates/zone12_43_before.jpg",
+      "after": "plates/zone12_43_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone12",
+      "state": "ONDO STATE",
+      "tag": "CAPITAL PROJECT",
+      "title": "General Maintenance Repairs of Ipele–Ifira–Ayere–Kogi State Border Road (Route R40/F220), Ondo State",
+      "before": "plates/zone12_44_before.jpg",
+      "after": "plates/zone12_44_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone12",
+      "state": "ONDO STATE",
+      "tag": "CONTRACT",
+      "title": "General Maintenance Repairs of Okitipupa–Ore–Ondo–Akure–Ekiti State Border Road, Ondo State — Patching of Potholes",
+      "before": "plates/zone12_45_before.jpg",
+      "after": "plates/zone12_45_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone12",
+      "state": "ONDO STATE",
+      "tag": "CONTRACT",
+      "title": "General Maintenance of Osun South Border–Akure–Owo–Ifon–Edo State Border Road (Route R35/A.122), Ondo State — Reinstatement of Carriageway",
+      "before": "plates/zone12_46_before.jpg",
+      "after": "plates/zone12_46_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone12",
+      "state": "ONDO STATE",
+      "tag": "CONTRACT",
+      "title": "General Maintenance Repairs of Owo–Ikare–Arigidi–Ekiti State Border Road (R554/F.215), Ondo State — Reinstatement of Carriageway",
+      "before": "plates/zone12_47_before.jpg",
+      "after": "plates/zone12_47_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone12",
+      "state": "ONDO STATE",
+      "tag": "CONTRACT",
+      "title": "General Maintenance Repairs of Ifon–Uzeba–Osse River Bridge (Edo State Border) Road, Ondo State — Reinstatement of Carriageway",
+      "before": "plates/zone12_48_before.jpg",
+      "after": "plates/zone12_48_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "zone12",
+      "state": "ONDO STATE",
+      "tag": "CONTRACT",
+      "title": "Provision of Road Marking along Okitipupa–Ore–Ondo–Akure–Ekiti State Border Road, Ch. 0+000 – Ch. 30+000, Ondo State",
+      "before": "plates/zone12_49_before.jpg",
+      "after": "plates/zone12_49_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "F1",
+      "state": "KADUNA STATE",
+      "tag": "FIELD PROGRAMME",
+      "title": "Operation Safeguard the Road — Desilting of Choked Roadside Drains, Basawa Road Corridor, Zaria, Kaduna State",
+      "before": "plates/F1_50_before.jpg",
+      "after": "plates/F1_50_after.jpg",
+      "source": "template"
+    },
+    {
+      "zone": "F1",
+      "state": "KADUNA STATE",
+      "tag": "FIELD PROGRAMME",
+      "title": "Operation Safeguard the Road — Verge and Shoulder Vegetation Control, Basawa Road, Zaria, Kaduna State",
+      "before": "plates/F1_51_before.jpg",
+      "after": "plates/F1_51_after.jpg",
+      "source": "template"
+    }
+  ],
+  "fieldEvidence": [
+    {
+      "tag": "OSGR · KADUNA",
+      "caption": "Shoulder and drain clearance, Basawa corridor",
+      "file": "field/field_0_0.jpg",
+      "source": "template"
+    },
+    {
+      "tag": "OSGR · KADUNA",
+      "caption": "Verge clearance, Basawa corridor",
+      "file": "field/field_0_1.jpg",
+      "source": "template"
+    },
+    {
+      "tag": "OSGR · FCT",
+      "caption": "Flag-off, Zuba–Giri–Abaji–Lokoja corridor",
+      "file": "field/field_2_0.jpg",
+      "source": "template"
+    },
+    {
+      "tag": "RPMWP · FCT",
+      "caption": "Vegetation control along the Kwali corridor",
+      "file": "field/field_2_1.jpg",
+      "source": "template"
+    },
+    {
+      "tag": "OSGR · KADUNA",
+      "caption": "Orientation, Zaria–Makarfi–Old Kano Road",
+      "file": "field/field_3_0.jpg",
+      "source": "template"
+    },
+    {
+      "tag": "RPMWP · KANO",
+      "caption": "Pothole patching, Yankaba Road, Kano",
+      "file": "field/field_3_1.jpg",
+      "source": "template"
+    },
+    {
+      "tag": "OSGR · SOKOTO",
+      "caption": "Vegetation control, Sokoto–Sabon Birni border road",
+      "file": "field/field_4_0.jpg",
+      "source": "template"
+    },
+    {
+      "tag": "OSGR · SOKOTO",
+      "caption": "Flag-off and orientation, Sokoto Field Office",
+      "file": "field/field_4_1.jpg",
+      "source": "template"
+    },
+    {
+      "tag": "OSGR · OYO",
+      "caption": "Flag-off and equipment handover, Oyo Field Office",
+      "file": "field/field_5_0.jpg",
+      "source": "template"
+    },
+    {
+      "tag": "OSGR · OYO",
+      "caption": "Drain desilting, Oyo–Ibadan Road",
+      "file": "field/field_5_1.jpg",
+      "source": "template"
+    },
+    {
+      "tag": "OSGR · LAGOSEAST",
+      "caption": "Team mobilisation, Ikorodu–Shagamu Road",
+      "file": "field/field_10_0.jpg",
+      "source": "template"
+    },
+    {
+      "tag": "OSGR · OGUN",
+      "caption": "Orientation, Isaga–Ilaro–Owode–Ado Odo–Ikoga Road",
+      "file": "field/field_10_1.jpg",
+      "source": "template"
+    },
+    {
+      "tag": "RPMWP · NASARAWA",
+      "caption": "Field demonstration, Lafia–Shendam corridor",
+      "file": "field/field_11_0.jpg",
+      "source": "template"
+    },
+    {
+      "tag": "RPMWP · NASARAWA",
+      "caption": "Vegetation control, Lafia–Shendam corridor",
+      "file": "field/field_11_1.jpg",
+      "source": "template"
+    },
+    {
+      "tag": "OSGR · BORNO",
+      "caption": "Orientation, Maiduguri–Damaturu–Benisheikh corridor",
+      "file": "field/field_12_0.jpg",
+      "source": "template"
+    },
+    {
+      "tag": "OSGR · GOMBE",
+      "caption": "Flag-off and tool distribution, Gombe Field Office",
+      "file": "field/field_12_1.jpg",
+      "source": "template"
+    },
+    {
+      "tag": "RPMWP · BAUCHI",
+      "caption": "Pothole cutting, Deben Kasa, Bauchi–Kari–Yobe Road",
+      "file": "field/field_13_0.jpg",
+      "source": "template"
+    },
+    {
+      "tag": "OSGR · ENUGU",
+      "caption": "Stakeholder engagement, Enugu Field Office",
+      "file": "field/field_13_1.jpg",
+      "source": "template"
+    },
+    {
+      "tag": "OSGR · IMO",
+      "caption": "Pothole sealing, Okigwe–Okwelle Road",
+      "file": "field/field_18_0.jpg",
+      "source": "template"
+    },
+    {
+      "tag": "OSGR · ABIA",
+      "caption": "Orientation, Aba–Azumini Road",
+      "file": "field/field_18_1.jpg",
+      "source": "template"
+    },
+    {
+      "tag": "OSGR · AKWAIBOM",
+      "caption": "Cleared verge, Abak–Ikot Ekpene dual carriageway",
+      "file": "field/field_19_0.jpg",
+      "source": "template"
+    },
+    {
+      "tag": "RPMWP · AKWAIBOM",
+      "caption": "Hot-mix pothole repair, Ekparakwa–Etinan–Ikot Ubo Road",
+      "file": "field/field_19_1.jpg",
+      "source": "template"
+    },
+    {
+      "tag": "OSGR · EDO",
+      "caption": "Orientation, Auchi–Agenebode Road",
+      "file": "field/field_20_0.jpg",
+      "source": "template"
+    },
+    {
+      "tag": "OSGR · DELTA",
+      "caption": "Orientation, Agbor–Sakponba–Oki corridor",
+      "file": "field/field_20_1.jpg",
+      "source": "template"
+    },
+    {
+      "tag": "OSGR · KADUNA",
+      "caption": "Overgrown verge before clearance, Basawa Road, Zaria",
+      "file": "field/field_24_0.jpg",
+      "source": "template"
+    },
+    {
+      "tag": "OSGR · KADUNA",
+      "caption": "Roadside vegetation at Basawa, Zaria",
+      "file": "field/field_24_1.jpg",
+      "source": "template"
+    },
+    {
+      "tag": "OSGR · KADUNA",
+      "caption": "Cutting back overgrown shoulder, Basawa Road, Zaria",
+      "file": "field/field_25_0.jpg",
+      "source": "template"
+    },
+    {
+      "tag": "OSGR · KADUNA",
+      "caption": "Vegetation control at the Basawa corridor, Zaria",
+      "file": "field/field_25_1.jpg",
+      "source": "template"
+    },
+    {
+      "tag": "OSGR · KADUNA",
+      "caption": "Drain channel clearance, Basawa Road, Zaria",
+      "file": "field/field_26_0.jpg",
+      "source": "template"
+    },
+    {
+      "tag": "OSGR · KOGI",
+      "caption": "Clearing vegetation along the Lokoja–Ajaokuta Road, Ochadamu section",
+      "file": "field/field_26_1.jpg",
+      "source": "template"
+    },
+    {
+      "tag": "OSGR · KOGI",
+      "caption": "Shoulder vegetation control, Ochadamu–Ejule corridor",
+      "file": "field/field_27_0.jpg",
+      "source": "template"
+    },
+    {
+      "tag": "OSGR · KOGI",
+      "caption": "Cutting back roadside growth, Lokoja–Ajaokuta Road",
+      "file": "field/field_27_1.jpg",
+      "source": "template"
+    },
+    {
+      "tag": "OSGR · KOGI",
+      "caption": "Verge clearance, Ochadamu section, Kogi State",
+      "file": "field/field_32_0.jpg",
+      "source": "template"
+    },
+    {
+      "tag": "OSGR · KOGI",
+      "caption": "Removing fallen branches and overgrowth, Ejule corridor",
+      "file": "field/field_32_1.jpg",
+      "source": "template"
+    },
+    {
+      "tag": "OSGR · KOGI",
+      "caption": "Community vegetation control, Lokoja–Ajaokuta Road",
+      "file": "field/field_33_0.jpg",
+      "source": "template"
+    },
+    {
+      "tag": "OSGR · KOGI",
+      "caption": "Cleared shoulder after vegetation control, Ochadamu",
+      "file": "field/field_33_1.jpg",
+      "source": "template"
+    },
+    {
+      "tag": "OSGR · KOGI",
+      "caption": "Drain and verge clearance, Ejule section, Kogi State",
+      "file": "field/field_34_0.jpg",
+      "source": "template"
+    },
+    {
+      "tag": "OSGR · KOGI",
+      "caption": "Crew at work, Lokoja–Ajaokuta vegetation control",
+      "file": "field/field_34_1.jpg",
+      "source": "template"
+    }
+  ]
+}

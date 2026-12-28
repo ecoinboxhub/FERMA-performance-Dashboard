@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FERMA Performance Dashboard</title>
+  <link rel="icon" type="image/jpeg" href="/public/ferma-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="/public/ferma-logo.jpg" alt="FERMA Logo" class="brand-logo" />
+      <div class="brand-text">
+        <span class="brand-name">FERMA</span>
+        <span class="brand-sub">Performance Dashboard</span>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="#home" class="nav-link active" data-page="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+        <span>Home</span>
+      </a>
+      <a href="#about" class="nav-link" data-page="about">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <span>About FERMA</span>
+      </a>
+      <a href="#dashboard" class="nav-link" data-page="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-3 3"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="#direct-labour" class="nav-link" data-page="direct-labour">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+        <span>Direct Labour</span>
+      </a>
+      <a href="#operations" class="nav-link" data-page="operations">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.34 1.87l.06.06a2 2 0 01-2.83 2.83l-.06-.06A1.7 1.7 0 0015 19.4a1.7 1.7 0 00-1 .3 1.7 1.7 0 00-.82 1.46V21a2 2 0 01-4 0v-.09a1.7 1.7 0 00-1.11-1.51 1.7 1.7 0 00-1.87.34l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.7 1.7 0 003.6 15a1.7 1.7 0 00-.3-1 1.7 1.7 0 00-1.46-.82H2a2 2 0 010-4h.09a1.7 1.7 0 001.51-1.11 1.7 1.7 0 00-.34-1.87l-.06-.06a2 2 0 012.83-2.83l.06.06A1.7 1.7 0 008 3.6a1.7 1.7 0 001-.3 1.7 1.7 0 00.82-1.46V2a2 2 0 014 0v.09a1.7 1.7 0 001 1.51 1.7 1.7 0 001.87-.34l.06-.06a2 2 0 012.83 2.83l-.06.06A1.7 1.7 0 0019.4 8a1.7 1.7 0 001.46.82H21a2 2 0 010 4h-.09a1.7 1.7 0 00-1.51 1z"/></svg>
+        <span>East & West Ops</span>
+      </a>
+      <a href="#inputs" class="nav-link" data-page="inputs">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M17 8l-5-5-5 5M12 3v12"/></svg>
+        <span>Input & Upload</span>
+      </a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="period-badge">
+        <span class="period-label">Reporting Period</span>
+        <select id="periodSelectSide" class="period-select">
+          <option value="all-2023-2026" selected>Oct 2023 - Oct 2026 (Full Period)</option>
+          <option value="2023">Jan 2023 - Dec 2023</option>
+          <option value="2022-2023">Feb 2022 - Dec 2023</option>
+          <option value="2024">Jan 2024 - Dec 2024</option>
+          <option value="2024-jan-may">Jan 2024 - May 2024</option>
+          <option value="2025">Jan 2025 - Dec 2025</option>
+          <option value="2026">Jan 2026 - Oct 2026</option>
+          <option value="custom">Custom period...</option>
+        </select>
+      </div>
+      <div class="sidebar-note">Federal Republic of Nigeria</div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div>
+          <h1 class="page-title" id="pageTitle">Performance Overview</h1>
+          <p class="page-subtitle" id="pageSubtitle">Federal Emergency Road Maintenance Agency — MD/CEO Performance Report</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-period-wrap">
+          <label class="topbar-period">
+            <span>Reporting period</span>
+            <select id="periodSelectTop" class="period-select top">
+              <option value="all-2023-2026" selected>Oct 2023 - Oct 2026 (Full Period)</option>
+              <option value="2023">Jan 2023 - Dec 2023</option>
+              <option value="2022-2023">Feb 2022 - Dec 2023</option>
+              <option value="2024">Jan 2024 - Dec 2024</option>
+              <option value="2024-jan-may">Jan 2024 - May 2024</option>
+              <option value="2025">Jan 2025 - Dec 2025</option>
+              <option value="2026">Jan 2026 - Oct 2026</option>
+              <option value="custom">Custom period...</option>
+            </select>
+          </label>
+          <details class="custom-period-details" id="customPeriodDetails">
+            <summary>Custom dates</summary>
+            <div class="custom-period-row">
+              <label><span>Start month</span><select id="startMonth" class="period-select top"></select></label>
+              <label><span>Start year</span><select id="startYear" class="period-select top"></select></label>
+              <label><span>End month</span><select id="endMonth" class="period-select top"></select></label>
+              <label><span>End year</span><select id="endYear" class="period-select top"></select></label>
+              <button class="btn btn-primary btn-sm" id="applyCustomPeriod" type="button">Apply</button>
+            </div>
+          </details>
+        </div>
+        <div class="export-group">
+          <label class="topbar-period report-format">
+            <span>Report format</span>
+            <select id="reportFormat" class="period-select top">
+              <option value="agency" selected>Agency Report (Detailed)</option>
+              <option value="public">Public Report (Minimal)</option>
+            </select>
+          </label>
+          <label class="topbar-period report-pictures">
+            <span>Pictures</span>
+            <select id="reportPictures" class="period-select top">
+              <option value="with" selected>With Pictures</option>
+              <option value="without">Without Pictures</option>
+            </select>
+          </label>
+          <span class="export-label">Export:</span>
+          <a class="btn btn-outline" href="/api/export/docx" id="btnDocx">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>
+            Word
+          </a>
+          <a class="btn btn-outline" href="/api/export/xlsx" id="btnXlsx">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>
+            Excel
+          </a>
+          <a class="btn btn-primary" href="/api/export/pdf" id="btnPdf">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>
+            PDF
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- HOME -->
+      <section id="page-home" class="page active">
+        <div class="hero">
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <div class="hero-badge">Federal Republic of Nigeria</div>
+            <img src="/public/ferma-logo.jpg" alt="FERMA" class="hero-logo" />
+            <h2 class="hero-title">Federal Emergency Road Maintenance Agency</h2>
+            <p class="hero-tagline">Keeping Nigeria Moving — Efficiently Monitoring and Administering Road Maintenance</p>
+            <p class="hero-period">MD/CEO Performance Dashboard &bull; October 2023 – October 2026</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary btn-lg" onclick="navigate('dashboard')">Open Dashboard</button>
+              <button class="btn btn-ghost btn-lg" onclick="navigate('about')">About FERMA</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="homeKpis">
+          <div class="kpi-card accent-green">
+            <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+            <div class="kpi-body"><div class="kpi-label">Total Projects (All Streams)</div><div class="kpi-value" id="kpiTotalProjects">—</div><div class="kpi-note">Direct Labour + East + West</div></div>
+          </div>
+          <div class="kpi-card accent-orange">
+            <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+            <div class="kpi-body"><div class="kpi-label">Total Portfolio Value</div><div class="kpi-value" id="kpiTotalValue">—</div><div class="kpi-note">Approved / Awarded amounts</div></div>
+          </div>
+          <div class="kpi-card accent-yellow">
+            <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+            <div class="kpi-body"><div class="kpi-label">Direct Labour Completion</div><div class="kpi-value" id="kpiCompletion">—</div><div class="kpi-note" id="kpiCompletionNote">—</div></div>
+          </div>
+          <div class="kpi-card accent-teal">
+            <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/></svg></div>
+            <div class="kpi-body"><div class="kpi-label">Direct Labour Funds Released</div><div class="kpi-value" id="kpiReleased">—</div><div class="kpi-note" id="kpiReleasedNote">—</div></div>
+          </div>
+        </div>
+
+        <div class="panel-grid two">
+          <div class="panel">
+            <div class="panel-header">
+              <div><h3 class="panel-title">Portfolio Value by Work Stream</h3><p class="panel-sub">Approved/Awarded value (NGN)</p></div>
+            </div>
+            <div class="panel-body chart-wrap"><canvas id="chartHomeStreams"></canvas></div>
+          </div>
+          <div class="panel">
+            <div class="panel-header">
+              <div><h3 class="panel-title">Direct Labour Projects by Year</h3><p class="panel-sub">Project count and completion status</p></div>
+            </div>
+            <div class="panel-body chart-wrap"><canvas id="chartHomeDlYear"></canvas></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div><h3 class="panel-title">Direct Labour — Zonal Distribution</h3><p class="panel-sub">Approved amount by geopolitical zone</p></div>
+          </div>
+          <div class="panel-body chart-wrap chart-wrap-wide"><canvas id="chartHomeZones"></canvas></div>
+        </div>
+      </section>
+      <!-- ABOUT -->
+      <section id="page-about" class="page">
+        <div class="panel about-hero-panel">
+          <div class="about-hero">
+            <img src="/public/ferma-logo.jpg" alt="FERMA Logo" class="about-logo"/>
+            <div>
+              <div class="eyebrow">About the Agency</div>
+              <h2 class="about-title">Federal Emergency Road Maintenance Agency (FERMA)</h2>
+              <p class="about-lead">The Federal Emergency Road Maintenance Agency (FERMA) is a Nigerian government agency responsible for the maintenance and rehabilitation of federal roads across the country. Established to ensure the efficient monitoring, administration, and maintenance of all federal roads, FERMA plays a vital role in keeping Nigeria's road network safe, motorable, and economically productive.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="panel about-card">
+            <div class="about-card-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg></div>
+            <h3>Our Mandate</h3>
+            <p>To efficiently and effectively monitor and administer road maintenance with the objective of keeping all federal roads in good and safe conditions. FERMA intervenes through direct labour, emergency repairs, preventive maintenance, and programmed rehabilitation of the federal road network.</p>
+          </div>
+          <div class="panel about-card">
+            <div class="about-card-icon orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+            <h3>Our Vision</h3>
+            <p>To become the most efficient road maintenance agency, making Nigerian roads one of the best in the world — supporting national economic growth, connectivity, and the safety of all road users.</p>
+          </div>
+          <div class="panel about-card">
+            <div class="about-card-icon yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <h3>Core Values</h3>
+            <p>Service, integrity, professionalism, accountability, and commitment to national development. FERMA delivers road maintenance interventions that improve mobility, reduce travel time, and protect lives and property across Nigeria's six geopolitical zones.</p>
+          </div>
+        </div>
+
+        <div class="panel-grid two">
+          <div class="panel">
+            <div class="panel-header"><div><h3 class="panel-title">Operational Scope</h3><p class="panel-sub">How FERMA delivers its mandate</p></div></div>
+            <div class="panel-body prose">
+              <ul class="check-list">
+                <li><span class="check green"></span><div><strong>Direct Labour Projects</strong> — In-house execution of road repairs, pothole patching, culvert construction, vegetation control, and emergency interventions across all states.</div></li>
+                <li><span class="check orange"></span><div><strong>East Operations</strong> — Contracted and managed road maintenance works covering North Central, North East, North West, South East, and South South zones under the East operational command.</div></li>
+                <li><span class="check yellow"></span><div><strong>West Operations</strong> — Contracted and managed road maintenance works covering North West, South West, North Central, and South South zones under the West operational command.</div></li>
+                <li><span class="check teal"></span><div><strong>Preventive & Routine Maintenance</strong> — Road condition monitoring, drainage desilting, road markings, signage, and streetlight installation to extend road asset life.</div></li>
+              </ul>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><div><h3 class="panel-title">This Dashboard</h3><p class="panel-sub">What you can do here</p></div></div>
+            <div class="panel-body prose">
+              <p>This performance dashboard consolidates the main input records for the MD/CEO performance review period <strong>October 2023 to October 2026</strong>. It brings together:</p>
+              <ul class="dot-list">
+                <li><strong>Direct Labour</strong> — 631 project records with approvals, releases, status, and zonal/state distribution.</li>
+                <li><strong>East Operations</strong> — Federal KPI annual summaries, state-year detail, zone summaries, and project register (2023–2025; 2026 source not provided).</li>
+                <li><strong>West Operations</strong> — Annual contract summaries, federal/general KPI indicators, zone/state detail, and project register (2023–2025).</li>
+              </ul>
+              <p>Use the Dashboard and work-stream pages to filter, review KPIs, visualize trends, and export the consolidated performance report as <strong>PDF</strong>, <strong>Excel</strong>, or <strong>Word</strong>.</p>
+              <div class="about-cta">
+                <button class="btn btn-primary" onclick="navigate('dashboard')">Go to Dashboard</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- DASHBOARD -->
+      <section id="page-dashboard" class="page">
+        <div class="section-intro">
+          <div>
+            <h2 class="section-title">Consolidated KPI Dashboard</h2>
+            <p class="section-sub">A single view of performance across Direct Labour, East Operations, and West Operations. Use the reporting period and filters to focus the view.</p>
+            <p class="period-context" id="dashboardPeriodContext">Showing: Oct 2023 - Oct 2026 (Full Period)</p>
+          </div>
+          <div class="filters">
+            <label class="filter">
+              <span>Reporting Period</span>
+              <select id="periodSelectDash" class="period-select">
+                <option value="all-2023-2026" selected>Oct 2023 - Oct 2026 (Full Period)</option>
+                <option value="2023">Jan 2023 - Dec 2023</option>
+                <option value="2022-2023">Feb 2022 - Dec 2023</option>
+                <option value="2024">Jan 2024 - Dec 2024</option>
+                <option value="2024-jan-may">Jan 2024 - May 2024</option>
+                <option value="2025">Jan 2025 - Dec 2025</option>
+                <option value="2026">Jan 2026 - Oct 2026</option>
+                <option value="custom">Custom period...</option>
+              </select>
+            </label>
+            <label class="filter">
+              <span>Work Stream</span>
+              <select id="filterStream">
+                <option value="all">All (Direct Labour + Operations)</option>
+                <option value="dl">Direct Labour</option>
+                <option value="east">East Operations</option>
+                <option value="west">West Operations</option>
+              </select>
+            </label>
+            <label class="filter">
+              <span>Zone</span>
+              <select id="filterZone">
+                <option value="all">All Zones</option>
+              </select>
+            </label>
+            <label class="filter">
+              <span>Status (Direct Labour)</span>
+              <select id="filterStatus">
+                <option value="all">All Statuses</option>
+                <option value="Completed">Completed</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+            <button class="btn btn-outline btn-sm" id="resetFilters">Reset</button>
+          </div>
+        </div>
+
+        <div class="unified-panel">
+          <div class="unified-head">
+            <div>
+              <h3 class="unified-title">Unified Combined KPI <span class="unified-tag">All Streams</span></h3>
+              <p class="unified-sub">Arithmetic combination of Direct Labour + East Operations + West Operations for the selected reporting period.</p>
+            </div>
+          </div>
+          <div class="kpi-grid four" id="unifiedKpis">
+            <div class="kpi-card accent-green"><div class="kpi-body"><div class="kpi-label">Total Projects / Contracts</div><div class="kpi-value" id="uKpiProjects">-</div><div class="kpi-note" id="uKpiProjectsNote">DL + East + West</div></div></div>
+            <div class="kpi-card accent-orange"><div class="kpi-body"><div class="kpi-label">Combined Approved / Awarded Value</div><div class="kpi-value" id="uKpiValue">-</div><div class="kpi-note" id="uKpiValueNote">All streams</div></div></div>
+            <div class="kpi-card accent-yellow"><div class="kpi-body"><div class="kpi-label">Combined Released / Certified Value</div><div class="kpi-value" id="uKpiCert">-</div><div class="kpi-note" id="uKpiCertNote">Execution proxy</div></div></div>
+            <div class="kpi-card accent-teal"><div class="kpi-body"><div class="kpi-label">Federal Roads Maintained & Potholes</div><div class="kpi-value" id="uKpiPhysical">-</div><div class="kpi-note" id="uKpiPhysicalNote">East + West physical output</div></div></div>
+          </div>
+          <div class="unified-breakdown" id="unifiedBreakdown"></div>
+        </div>
+
+        <div class="kpi-grid" id="dashKpis">
+          <div class="kpi-card accent-green"><div class="kpi-body"><div class="kpi-label">Direct Labour Projects</div><div class="kpi-value" id="dKpiProjects">-</div><div class="kpi-note" id="dKpiProjectsNote"></div></div></div>
+          <div class="kpi-card accent-orange"><div class="kpi-body"><div class="kpi-label">Direct Labour Value (Approved / Released)</div><div class="kpi-value" id="dKpiApproved">-</div><div class="kpi-note" id="dKpiApprovedNote"></div></div></div>
+          <div class="kpi-card accent-yellow"><div class="kpi-body"><div class="kpi-label">Operations Contracts (East + West)</div><div class="kpi-value" id="dKpiOpsContracts">-</div><div class="kpi-note" id="dKpiOpsContractsNote"></div></div></div>
+          <div class="kpi-card accent-teal"><div class="kpi-body"><div class="kpi-label">Operations Value (Awarded / Certified)</div><div class="kpi-value" id="dKpiOpsValue">-</div><div class="kpi-note" id="dKpiOpsValueNote"></div></div></div>
+        </div>
+
+        <div class="panel soft-note" id="opsAvailabilityNote" style="display:none; margin-bottom:18px;">
+          <div class="panel-body" id="opsAvailabilityText"></div>
+        </div>
+
+        <div class="panel-grid two">
+          <div class="panel">
+            <div class="panel-header"><div><h3 class="panel-title">Direct Labour Trend (by Year)</h3><p class="panel-sub">Approved vs Released (NGN)</p></div></div>
+            <div class="panel-body chart-wrap"><canvas id="chartDlTrend"></canvas></div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><div><h3 class="panel-title">Direct Labour Status Breakdown</h3><p class="panel-sub">Filtered view</p></div></div>
+            <div class="panel-body chart-wrap"><canvas id="chartDlStatus"></canvas></div>
+          </div>
+        </div>
+
+        <div class="panel-grid two">
+          <div class="panel">
+            <div class="panel-header"><div><h3 class="panel-title">East Operations — Annual KPIs (Federal)</h3><p class="panel-sub">Maintained roads (km) & potholes patched (m²)</p></div></div>
+            <div class="panel-body chart-wrap"><canvas id="chartEastKpi"></canvas></div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><div><h3 class="panel-title">West Operations — Annual Contracts</h3><p class="panel-sub">Award value & certified (NGN)</p></div></div>
+            <div class="panel-body chart-wrap"><canvas id="chartWestContracts"></canvas></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><div><h3 class="panel-title">KPI Summary Table — Consolidated</h3><p class="panel-sub">Key indicators across work streams (from main inputs)</p></div></div>
+          <div class="panel-body table-wrap">
+            <table class="data-table" id="tableKpiSummary">
+              <thead>
+                <tr>
+                  <th>Work Stream</th>
+                  <th>KPI / Metric</th>
+                  <th>2023</th>
+                  <th>2024</th>
+                  <th>2025</th>
+                  <th>2026</th>
+                  <th>Total / Note</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyKpiSummary"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <!-- DIRECT LABOUR -->
+      <section id="page-direct-labour" class="page">
+        <div class="section-intro">
+          <div>
+            <h2 class="section-title">Direct Labour Projects</h2>
+            <p class="section-sub">Project-level register from the Direct Labour main input. Select a reporting period and use filters to drill down.</p>
+            <p class="period-context" id="dlPeriodContext">Showing: Oct 2023 - Oct 2026 (Full Period)</p>
+          </div>
+          <div class="filters">
+            <label class="filter"><span>Reporting Period</span>
+              <select id="periodSelectDl" class="period-select">
+                <option value="all-2023-2026" selected>Oct 2023 - Oct 2026 (Full Period)</option>
+                <option value="2023">Jan 2023 - Dec 2023</option>
+                <option value="2022-2023">Feb 2022 - Dec 2023</option>
+                <option value="2024">Jan 2024 - Dec 2024</option>
+                <option value="2024-jan-may">Jan 2024 - May 2024</option>
+                <option value="2025">Jan 2025 - Dec 2025</option>
+                <option value="2026">Jan 2026 - Oct 2026</option>
+                <option value="custom">Custom period...</option>
+              </select>
+            </label>
+            <label class="filter"><span>Zone</span><select id="dlZone"><option value="all">All Zones</option></select></label>
+            <label class="filter"><span>State</span><select id="dlState"><option value="all">All States</option></select></label>
+            <label class="filter"><span>Status</span>
+              <select id="dlStatus"><option value="all">All</option><option>Completed</option><option>In Progress</option><option>Other</option></select>
+            </label>
+            <label class="filter filter-search"><span>Search</span><input id="dlSearch" type="search" placeholder="Project, approval, state..." /></label>
+          </div>
+        </div>
+
+        <div class="kpi-grid four">
+          <div class="kpi-card accent-green"><div class="kpi-body"><div class="kpi-label">Projects</div><div class="kpi-value" id="dlCount">—</div></div></div>
+          <div class="kpi-card accent-orange"><div class="kpi-body"><div class="kpi-label">Approved</div><div class="kpi-value" id="dlApproved">—</div></div></div>
+          <div class="kpi-card accent-yellow"><div class="kpi-body"><div class="kpi-label">Released</div><div class="kpi-value" id="dlReleased">—</div></div></div>
+          <div class="kpi-card accent-teal"><div class="kpi-body"><div class="kpi-label">Completed</div><div class="kpi-value" id="dlCompleted">—</div></div></div>
+        </div>
+
+        <div class="panel-grid two">
+          <div class="panel">
+            <div class="panel-header"><div><h3 class="panel-title">Approved vs Released by Year</h3><p class="panel-sub">Filtered</p></div></div>
+            <div class="panel-body chart-wrap"><canvas id="chartDlYearBar"></canvas></div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><div><h3 class="panel-title">Projects by Zone</h3><p class="panel-sub">Filtered count</p></div></div>
+            <div class="panel-body chart-wrap"><canvas id="chartDlZonePie"></canvas></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header row">
+            <div><h3 class="panel-title">Direct Labour Project Register</h3><p class="panel-sub" id="dlTableMeta">Showing 0 records</p></div>
+            <div class="table-actions">
+              <button class="btn btn-outline btn-sm" id="dlPrev">Prev</button>
+              <span class="page-indicator" id="dlPageInfo">1 / 1</span>
+              <button class="btn btn-outline btn-sm" id="dlNext">Next</button>
+            </div>
+          </div>
+          <div class="panel-body table-wrap">
+            <table class="data-table">
+              <thead><tr>
+                <th>Year</th><th>State</th><th>Zone</th><th>Approval No.</th><th>Project Description</th><th class="num">Approved (NGN)</th><th class="num">Released (NGN)</th><th class="num">%</th><th>Status</th>
+              </tr></thead>
+              <tbody id="tbodyDl"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <!-- OPERATIONS -->
+      <section id="page-operations" class="page">
+        <div class="section-intro">
+          <div>
+            <h2 class="section-title">East & West Operations</h2>
+            <p class="section-sub">KPI and contract performance from East and West Operations main inputs.</p>
+          </div>
+        </div>
+
+        <div class="ops-tabs">
+          <button class="tab active" data-ops="east">East Operations</button>
+          <button class="tab" data-ops="west">West Operations</button>
+        </div>
+
+        <div id="ops-east" class="ops-panel active">
+          <div class="kpi-grid four">
+            <div class="kpi-card accent-green"><div class="kpi-body"><div class="kpi-label">Contracts Awarded (2023-2025)</div><div class="kpi-value" id="eastContracts">—</div></div></div>
+            <div class="kpi-card accent-orange"><div class="kpi-body"><div class="kpi-label">Total Contract Value</div><div class="kpi-value" id="eastValue">—</div></div></div>
+            <div class="kpi-card accent-yellow"><div class="kpi-body"><div class="kpi-label">Amount Certified</div><div class="kpi-value" id="eastCertified">—</div></div></div>
+            <div class="kpi-card accent-teal"><div class="kpi-body"><div class="kpi-label">Federal Roads Maintained</div><div class="kpi-value" id="eastRoads">—</div><div class="kpi-note">Total KM (2023-2025)</div></div></div>
+          </div>
+          <div class="panel-grid two">
+            <div class="panel">
+              <div class="panel-header"><div><h3 class="panel-title">East Annual Contract Value vs Certified</h3><p class="panel-sub">NGN</p></div></div>
+              <div class="panel-body chart-wrap"><canvas id="chartEastValue"></canvas></div>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><div><h3 class="panel-title">East Federal KPI by Year</h3><p class="panel-sub">Selected indicators</p></div></div>
+              <div class="panel-body chart-wrap"><canvas id="chartEastIndicators"></canvas></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><div><h3 class="panel-title">East Operations — Annual KPI Table (Federal)</h3><p class="panel-sub">Source: East_Operations_KPI_Annual_Summary_2023-2026.xlsx</p></div></div>
+            <div class="panel-body table-wrap">
+              <table class="data-table"><thead><tr>
+                <th>Year</th><th class="num">Maintained Roads (KM)</th><th class="num">Roads Made Motorable (KM)</th><th class="num">Potholes Patched (M²)</th><th class="num">Drains/Culverts (KM)</th><th class="num">Washouts</th><th class="num">Bridges Maintained</th><th class="num">Bridges Constructed</th><th class="num">Jobs Created</th><th class="num">Contracts</th><th class="num">Contract Value (NGN)</th><th class="num">Amount Certified (NGN)</th>
+              </tr></thead><tbody id="tbodyEastAnnual"></tbody></table>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><div><h3 class="panel-title">East Operations — Zone Summary</h3><p class="panel-sub">Federal scope by zone/year</p></div></div>
+            <div class="panel-body table-wrap">
+              <table class="data-table"><thead><tr><th>Year</th><th>Zone</th><th class="num">States</th><th class="num">Contracts</th><th class="num">Contract Sum (NGN)</th><th class="num">Amount Certified (NGN)</th><th class="num">Complete (100%)</th><th class="num">In Progress</th><th class="num">Maintained Roads (KM)</th><th class="num">Potholes (M²)</th></tr></thead>
+              <tbody id="tbodyEastZone"></tbody></table>
+            </div>
+          </div>
+        </div>
+
+        <div id="ops-west" class="ops-panel">
+          <div class="kpi-grid four">
+            <div class="kpi-card accent-green"><div class="kpi-body"><div class="kpi-label">Contracts Awarded (2023-2025)</div><div class="kpi-value" id="westContracts">—</div></div></div>
+            <div class="kpi-card accent-orange"><div class="kpi-body"><div class="kpi-label">Award Value (Project Rows)</div><div class="kpi-value" id="westValue">—</div></div></div>
+            <div class="kpi-card accent-yellow"><div class="kpi-body"><div class="kpi-label">Amount Certified</div><div class="kpi-value" id="westCertified">—</div></div></div>
+            <div class="kpi-card accent-teal"><div class="kpi-body"><div class="kpi-label">Completion Rate</div><div class="kpi-value" id="westRate">—</div><div class="kpi-note" id="westRateNote"></div></div></div>
+          </div>
+          <div class="panel-grid two">
+            <div class="panel">
+              <div class="panel-header"><div><h3 class="panel-title">West Annual Award vs Certified vs Paid</h3><p class="panel-sub">NGN</p></div></div>
+              <div class="panel-body chart-wrap"><canvas id="chartWestMoney"></canvas></div>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><div><h3 class="panel-title">West Federal KPI Indicators</h3><p class="panel-sub">From KPI WEST OPS.xlsx (Federal Road)</p></div></div>
+              <div class="panel-body chart-wrap"><canvas id="chartWestKpi"></canvas></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><div><h3 class="panel-title">West Operations — Annual Contract Summary</h3><p class="panel-sub">Source: West_Operations_KPI_Consolidated_2023-2025.xlsx</p></div></div>
+            <div class="panel-body table-wrap">
+              <table class="data-table"><thead><tr><th>Year</th><th class="num">Contracts</th><th class="num">Completed</th><th class="num">Not Complete</th><th class="num">Completion Rate</th><th class="num">Award Value (NGN)</th><th class="num">Completed Award Value</th><th class="num">Certified (NGN)</th><th class="num">Paid (NGN)</th><th class="num">Outstanding (NGN)</th></tr></thead>
+              <tbody id="tbodyWestAnnual"></tbody></table>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><div><h3 class="panel-title">West Operations — KPI Indicators (Federal / General)</h3><p class="panel-sub">Source: KPI WEST OPS.xlsx</p></div></div>
+            <div class="panel-body table-wrap">
+              <table class="data-table"><thead><tr><th>Category</th><th>Indicator</th><th class="num">2023</th><th class="num">2024</th><th class="num">2025</th><th class="num">Total</th></tr></thead>
+              <tbody id="tbodyWestKpi"></tbody></table>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel note-panel">
+          <div class="panel-body">
+            <strong>Data notes:</strong> East/West 2026 workbooks were not present in the supplied "Main inputs" folder; 2026 is shown as not available where applicable. Amount certified is reported as execution evidence/proxy and not as verified cash expenditure. West award values use project-row values (source grand totals show reconciliation differences in the source workbook).
+          </div>
+        </div>
+      </section>
+
+
+      <section id="page-inputs" class="page">
+        <div class="section-intro">
+          <div>
+            <h2 class="section-title">Input & Upload Centre</h2>
+            <p class="section-sub">Add structured performance information and upload pictures, documents and data files. Selected items appear in generated reports for the reporting period.</p>
+          </div>
+        </div>
+
+        <div class="inputs-tabs">
+          <button class="tab active" data-inputs="pictures">Picture Uploads</button>
+          <button class="tab" data-inputs="documents">Documents & Data Files</button>
+          <button class="tab" data-inputs="records">Add Performance Records</button>
+        </div>
+
+        <div id="inputs-pictures" class="inputs-panel active">
+          <div class="panel">
+            <div class="panel-header"><div><h3 class="panel-title">Upload Pictures / Photo Evidence</h3><p class="panel-sub">Add project photographs with captions and reporting year; tick "Include in reports" to embed them in generated DOCX, PDF & XLSX reports.</p></div></div>
+            <div class="panel-body">
+              <form id="pictureUploadForm" class="upload-form">
+                <div class="form-grid">
+                  <label class="field field-full dropzone" id="pictureDropzone">
+                    <span class="dropzone-icon">&#8679;</span>
+                    <span class="dropzone-text" id="pictureFileName">Click to select or drag & drop images (JPG, PNG, WEBP, GIF)</span>
+                    <input type="file" id="pictureFile" accept="image/*" hidden required />
+                  </label>
+                  <label class="field"><span>Title</span><input type="text" id="pictureTitle" placeholder="e.g. Kainji Dam road after rehabilitation" required /></label>
+                  <label class="field"><span>Caption</span><input type="text" id="pictureCaption" placeholder="Short description / location" /></label>
+                  <label class="field"><span>Category</span><select id="pictureCategory"><option>Road Intervention</option><option>Before & After</option><option>Direct Labour</option><option>Equipment</option><option>Community / OSGR</option><option>General</option></select></label>
+                  <label class="field"><span>Plate Position</span><select id="pictureSide"><option value="before">Before</option><option value="after">After</option><option value="single">Single / Field Evidence</option></select></label>
+                  <label class="field"><span>Operational Zone</span><select id="pictureZone"><option value="">Unassigned</option><option value="zone01">01 · North Central I</option><option value="zone02">02 · North West I</option><option value="zone03">03 · North West II</option><option value="zone04">04 · South West I</option><option value="zone05">05 · South West II</option><option value="zone06">06 · North Central II</option><option value="zone07">07 · North East I</option><option value="zone08">08 · North East II</option><option value="zone09">09 · South East I</option><option value="zone10">10 · South East II</option><option value="zone11">11 · South-South I</option><option value="zone12">12 · South-South II</option><option value="F1">Flagship · OSGR</option></select></label>
+                  <label class="field"><span>State</span><input type="text" id="pictureState" placeholder="e.g. Niger State" /></label>
+                  <label class="field"><span>Reporting Year</span><select id="pictureYear"><option value="">All / Unspecified</option><option>2022</option><option>2023</option><option>2024</option><option>2025</option><option>2026</option></select></label>
+                  <label class="field check-field"><input type="checkbox" id="pictureInclude" checked /><span>Include in generated reports</span></label>
+                </div>
+                <div class="form-actions"><button type="submit" class="btn btn-primary" id="pictureUploadBtn">Upload Picture</button><span class="form-msg" id="pictureMsg"></span></div>
+              </form>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><div><h3 class="panel-title">Picture Gallery</h3><p class="panel-sub">Uploaded photo evidence. Only images marked "Include" and matching the selected reporting period appear in reports.</p></div></div>
+            <div class="panel-body"><div class="media-gallery" id="pictureGallery"></div></div>
+          </div>
+        </div>
+
+        <div id="inputs-documents" class="inputs-panel">
+          <div class="panel">
+            <div class="panel-header"><div><h3 class="panel-title">Upload Documents & Data Files</h3><p class="panel-sub">Attach source workbooks, PDF reports, DOCX briefs, CSV/JSON data, or other supporting documents.</p></div></div>
+            <div class="panel-body">
+              <form id="documentUploadForm" class="upload-form">
+                <div class="form-grid">
+                  <label class="field field-full dropzone" id="documentDropzone">
+                    <span class="dropzone-icon">&#8679;</span>
+                    <span class="dropzone-text" id="documentFileName">Click to select or drag & drop files (XLSX, XLS, CSV, PDF, DOCX, JSON, TXT)</span>
+                    <input type="file" id="documentFile" accept=".xlsx,.xls,.csv,.pdf,.docx,.doc,.json,.txt" hidden required />
+                  </label>
+                  <label class="field"><span>Title</span><input type="text" id="documentTitle" placeholder="e.g. East Operations KPI 2025 workbook" required /></label>
+                  <label class="field"><span>Category</span><select id="documentCategory"><option>Source Workbook</option><option>Data File</option><option>Supporting Report</option><option>Policy / Memo</option><option>General</option></select></label>
+                  <label class="field"><span>Reporting Year</span><select id="documentYear"><option value="">All / Unspecified</option><option>2022</option><option>2023</option><option>2024</option><option>2025</option><option>2026</option></select></label>
+                  <label class="field"><span>Notes</span><input type="text" id="documentCaption" placeholder="Optional description" /></label>
+                  <label class="field check-field"><input type="checkbox" id="documentInclude" /><span>List in generated reports</span></label>
+                </div>
+                <div class="form-actions"><button type="submit" class="btn btn-primary" id="documentUploadBtn">Upload File</button><span class="form-msg" id="documentMsg"></span></div>
+              </form>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><div><h3 class="panel-title">Uploaded Documents & Data Files</h3><p class="panel-sub">Download or remove attached files.</p></div></div>
+            <div class="panel-body table-wrap"><table class="data-table"><thead><tr><th>Title</th><th>Category</th><th>Year</th><th>File</th><th>In Report</th><th></th></tr></thead><tbody id="documentList"></tbody></table></div>
+          </div>
+        </div>
+
+        <div id="inputs-records" class="inputs-panel">
+          <div class="panel">
+            <div class="panel-header"><div><h3 class="panel-title">Enter Structured Performance Information</h3><p class="panel-sub">Fields mirror the main input structure. Entries immediately update the dashboard and generated reports.</p></div></div>
+            <div class="panel-body">
+              <div class="record-type-tabs">
+                <button class="tab active" data-record="directLabour">Direct Labour Project</button>
+                <button class="tab" data-record="eastAnnual">East Operations Annual KPI</button>
+                <button class="tab" data-record="westAnnual">West Operations Annual Contracts</button>
+                <button class="tab" data-record="generalNote">General Note / Intervention</button>
+              </div>
+
+              <form id="recordForm" class="upload-form">
+                <div id="recordFields"></div>
+                <div class="form-actions"><button type="submit" class="btn btn-primary" id="recordSubmitBtn">Save Record</button><span class="form-msg" id="recordMsg"></span></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <div class="footer-left">
+        <img src="/public/ferma-logo.jpg" alt="FERMA" class="footer-logo"/>
+        <span>Federal Emergency Road Maintenance Agency (FERMA) &bull; Performance Dashboard</span>
+      </div>
+      <div class="footer-right">Data source: "The Main inputs" (Direct Labour, East Operations, West Operations) &bull; Generated for MD/CEO review</div>
+    </footer>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
