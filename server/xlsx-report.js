@@ -60,16 +60,32 @@ function addTable(ws, startRow, headers, rows, widths, numCols = []) {
   return startRow + 1 + rows.length;
 }
 
-function addImg(wb, ws, file, col, row, w, h) {
-  if (!file || !require("fs").existsSync(file)) return;
+function addImg(wb, ws, file, col, row, w, h, buffers) {
+  const buffer = file && buffers.get(file);
+  if (!buffer) return;
   try {
     const ext = /\.png$/i.test(file) ? "png" : "jpeg";
-    const id = wb.addImage({ filename: file, extension: ext });
+    const id = wb.addImage({ buffer, extension: ext });
     ws.addImage(id, { tl: { col, row }, ext: { width: w, height: h } });
   } catch {}
 }
 
-function buildAgencyXlsx(model, charts) {
+async function preloadImages(model, charts) {
+  const files = new Set();
+  if (charts) { files.add(charts.figure1); files.add(charts.figure2); }
+  const ps = model.pictureSection;
+  if (ps) {
+    for (const z of (ps.zones || [])) for (const p of z.plates) { files.add(p.beforePath); files.add(p.afterPath); }
+    for (const f of (ps.fieldEvidence || [])) files.add(f.filePath);
+  }
+  const buffers = new Map();
+  await Promise.all([...files].map(async f => {
+    try { buffers.set(f, await require("fs").promises.readFile(f)); } catch {}
+  }));
+  return buffers;
+}
+
+function buildAgencyXlsx(model, charts, buffers) {
   const wb = new ExcelJS.Workbook();
   wb.creator = "Federal Roads Maintenance Agency";
   const d = model.d;
@@ -97,8 +113,8 @@ function buildAgencyXlsx(model, charts) {
     dlYears.map(y => [y.year, y.count, y.approved, y.released, y.completed, y.inProgress, y.count ? ((y.completed / y.count) * 100).toFixed(1) + "%" : "0.0%"]),
     [12, 12, 22, 22, 12, 12, 14], [3, 4]);
 
-  addImg(wb, dash, charts.figure1, 9, 5, 480, 300);
-  addImg(wb, dash, charts.figure2, 9, 22, 480, 300);
+  addImg(wb, dash, charts.figure1, 9, 5, 480, 300, buffers);
+  addImg(wb, dash, charts.figure2, 9, 22, 480, 300, buffers);
 
   const zs = wb.addWorksheet("DL By Zone");
   titleBlock(zs, "DIRECT LABOUR BY GEOPOLITICAL ZONE", model);
@@ -122,8 +138,8 @@ function buildAgencyXlsx(model, charts) {
   titleBlock(ops, "NATIONAL KPI & VALUE CHARTS", model);
   addTable(ops, 6, ["Indicator", "Combined Total", "Unit", "Reporting Period", "Coverage"],
     model.scorecard.map(x => x.map(String)), [30, 18, 14, 20, 18]);
-  addImg(wb, ops, charts.figure1, 6, 5, 480, 300);
-  addImg(wb, ops, charts.figure2, 6, 22, 480, 300);
+  addImg(wb, ops, charts.figure1, 6, 5, 480, 300, buffers);
+  addImg(wb, ops, charts.figure2, 6, 22, 480, 300, buffers);
 
   const ns = wb.addWorksheet("Notes");
   titleBlock(ns, "DATA AVAILABILITY / NOTES", model);
@@ -135,11 +151,11 @@ function buildAgencyXlsx(model, charts) {
     ["Important", "Amount certified is execution evidence/proxy and not verified cash expenditure."]
   ], [28, 100]);
 
-  addPictureSheets(wb, model);
+  addPictureSheets(wb, model, buffers);
   return wb;
 }
 
-function buildPublicXlsx(model, charts) {
+function buildPublicXlsx(model, charts, buffers) {
   const wb = new ExcelJS.Workbook();
   const ps = wb.addWorksheet("Public Summary");
   titleBlock(ps, "FERMA ACHIEVEMENTS — PUBLIC SUMMARY", model);
@@ -154,7 +170,7 @@ function buildPublicXlsx(model, charts) {
   ], [40, 28]);
   addTable(ps, 16, ["Zone", "No. of Projects", "Value (NGN bn)"],
     model.zoneRows.map(z => [z.zone, z.count, Number((z.approved / 1e9).toFixed(2))]), [28, 18, 20], [3]);
-  addImg(wb, ps, charts.figure1, 5, 5, 460, 290);
+  addImg(wb, ps, charts.figure1, 5, 5, 460, 290, buffers);
   const ns = wb.addWorksheet("Notes");
   titleBlock(ns, "NOTES", model);
   addTable(ns, 6, ["Item", "Detail"], [
@@ -162,11 +178,11 @@ function buildPublicXlsx(model, charts) {
     ["Work Stream", model.streamLabel],
     ["Note", "Minimal public summary. Detailed agency report available separately."]
   ], [24, 100]);
-  addPictureSheets(wb, model);
+  addPictureSheets(wb, model, buffers);
   return wb;
 }
 
-function addPictureSheets(wb, model) {
+function addPictureSheets(wb, model, buffers) {
   const ps = model.pictureSection;
   if (!ps) return;
   if ((ps.zones || []).some(z => z.plates.length)) {
@@ -192,8 +208,8 @@ function addPictureSheets(wb, model) {
         bc.fill = fill(THEME.green);
         bc.alignment = { horizontal: "center" };
       }
-      addImg(wb, ws, p.beforePath, 0, row + 2, 360, 240);
-      addImg(wb, ws, p.afterPath, 3, row + 2, 360, 240);
+      addImg(wb, ws, p.beforePath, 0, row + 2, 360, 240, buffers);
+      addImg(wb, ws, p.afterPath, 3, row + 2, 360, 240, buffers);
       ws.getRow(row + 3).height = 195;
     }
     for (let col = 1; col <= 6; col++) ws.getColumn(col).width = 26;
@@ -206,7 +222,7 @@ function addPictureSheets(wb, model) {
       const row = 6 + Math.floor(i / 2) * 21;
       const col = i % 2 === 0 ? 0 : 3;
       const item = items[i];
-      addImg(wb, ws, item.filePath, col, row - 1, 340, 230);
+      addImg(wb, ws, item.filePath, col, row - 1, 340, 230, buffers);
       ws.getRow(row).height = 190;
       if (i % 2 === 0 || i === items.length - 1) {
         const tagCell = ws.getCell(row + 16, col + 1);
@@ -222,7 +238,8 @@ function addPictureSheets(wb, model) {
 }
 
 async function buildXlsx(model, charts) {
-  const wb = model.format === "public" ? buildPublicXlsx(model, charts) : buildAgencyXlsx(model, charts);
+  const buffers = await preloadImages(model, charts);
+  const wb = model.format === "public" ? buildPublicXlsx(model, charts, buffers) : buildAgencyXlsx(model, charts, buffers);
   return wb.xlsx.writeBuffer();
 }
 

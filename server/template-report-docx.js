@@ -76,12 +76,24 @@ function makeTable(rows, opts = {}) {
 }
 function c(content, opts = {}) { return { _cell: true, content, ...(typeof opts === "object" ? opts : {}) }; }
 
-function readImageSize(file) {
+const IMAGE_CACHE = new Map();
+function imageRun(file, maxW, maxH) {
+  if (!file) return null;
+  let data = IMAGE_CACHE.get(file);
+  if (!data) {
+    try { data = fs.readFileSync(file); IMAGE_CACHE.set(file, data); } catch { return null; }
+  }
+  const info = readImageSizeBuffer(data, file);
+  const scale = Math.min(maxW / info.w, maxH / info.h, 1);
+  return new ImageRun({
+    data,
+    transformation: { width: Math.max(1, Math.round(info.w * scale)), height: Math.max(1, Math.round(info.h * scale)) },
+    type: info.type
+  });
+}
+function readImageSizeBuffer(buf, file) {
   try {
-    const buf = fs.readFileSync(file);
-    if (buf[0] === 0x89 && buf[1] === 0x50) {
-      return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20), type: "png" };
-    }
+    if (buf[0] === 0x89 && buf[1] === 0x50) return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20), type: "png" };
     if (buf[0] === 0xff && buf[1] === 0xd8) {
       let i = 2;
       while (i < buf.length - 9) {
@@ -96,17 +108,21 @@ function readImageSize(file) {
       }
     }
   } catch {}
-  return { w: 640, h: 480, type: "jpg" };
+  return { w: 640, h: 480, type: /\.png$/i.test(file || "") ? "png" : "jpg" };
 }
-function imageRun(file, maxW, maxH) {
-  if (!file || !fs.existsSync(file)) return null;
-  const info = readImageSize(file);
-  const scale = Math.min(maxW / info.w, maxH / info.h, 1);
-  return new ImageRun({
-    data: fs.readFileSync(file),
-    transformation: { width: Math.max(1, Math.round(info.w * scale)), height: Math.max(1, Math.round(info.h * scale)) },
-    type: info.type
-  });
+async function preloadImages(model, charts) {
+  const files = new Set();
+  for (const k of ["logo", "portrait", "osgrBanner"]) if (model.assets && model.assets[k]) files.add(model.assets[k]);
+  if (charts) { files.add(charts.figure1); files.add(charts.figure2); }
+  const ps = model.pictureSection;
+  if (ps) {
+    for (const z of (ps.zones || [])) for (const p of z.plates) { files.add(p.beforePath); files.add(p.afterPath); }
+    for (const f of (ps.fieldEvidence || [])) files.add(f.filePath);
+  }
+  await Promise.all([...files].map(async f => {
+    if (IMAGE_CACHE.has(f)) return;
+    try { IMAGE_CACHE.set(f, await fs.promises.readFile(f)); } catch {}
+  }));
 }
 function imageP(file, maxW, maxH, opts = {}) {
   const run = imageRun(file, maxW, maxH);
@@ -346,6 +362,7 @@ function summaryAndBackCover(doc, model) {
 }
 
 async function buildTemplateDocx(model, charts) {
+  await preloadImages(model, charts);
   const children = [];
   coverPage(children, model);
   insideCover(children, model);
